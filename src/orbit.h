@@ -78,15 +78,15 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 void DrawScene(void);
 void Reshape(int, int);
-void MovePlayer();
-double Dist2();
-double rnd();
+void MovePlayer (void);
+double Dist2(double x1, double y1, double z1, double x2, double y2, double z2);
+double rnd(double);
 double Time();
-double Theta();
-double Dotp();
-double Mag();
-double Mag2();
-void Log (char *fmt, ...);
+double Theta(const double v[3]);
+double Dotp(const double a[3], const double b[3]);
+double Mag(const double a[3]);
+double Mag2(const double a[3]);
+void Log (const char *fmt, ...);
 void Mprint (char *msg, ...);
 void Cprint (char *c, ...);
 void DoConnect (void);
@@ -94,6 +94,462 @@ void DoChat (void);
 void DoDrop (void);
 void DoLoad (void);
 void DoName (void);
+
+/* Utility / vector functions */
+void Vmul (double a[3], const double b[3], double s);
+void Vset (double a[3], const double b[3]);
+void Vsub (double a[3], const double b[3], const double c[3]);
+void OutOfMemory (void);
+void Crossp (double c[3], const double a[3], const double b[3]);
+void Normalize (double v[3]);
+double Mag (const double a[3]);
+double Mag2 (const double a[3]);
+void Vdiv (double a[3], const double b[3], double s);
+
+/* Light functions */
+int FindLight (void);
+void DestroyLight (int l);
+
+/* Boom functions */
+void DrawBoom (int b);
+
+/* Print function */
+void Print (void *font, const char *string);
+
+/* Log functions */
+void CloseLog (void);
+
+/* Event functions */
+void EventAction (int e);
+void EventTrigApproach (int e);
+void EventTrigStopnear (int e);
+void EventTrigDepart (int e);
+void EventTrigDestroy (int e);
+void EventTrigShields (int e);
+void EventTrigScore (int e);
+void EventTrigAlarm (int e);
+
+/* Target functions */
+void CheckLock (void);
+int FindTargetByName (const char *name);
+void DestroyTarget (int t);
+int HitTarget (int m);
+int FindTarget (void);
+void InitTargets (void);
+void DrawTarget (int i);
+void ThinkTarget (int t);
+void DrawTarget (int i);
+void ThinkSit1 (int t);
+void ThinkSit2 (int t);
+void ThinkSit3 (int t);
+void ThinkSit4 (int t);
+void ThinkHunt1 (int t);
+void ThinkHunt2 (int t);
+void ThinkHunt3 (int t);
+void ThinkHunt4 (int t);
+void TurnToward (int t, const double pos[3]);
+void MoveToward (int t, const double pos[3]);
+int FindEnemy (int targ, const double pos[3], const double vel[3]);
+void MoveTarget (int t);
+void NetTargetCratered (int t, int p);
+void FireMissile (const double pos[3], const double vel[3], const double dir[3], int friendly, int wep, int owner);
+void TargetFiresMissile (int t);
+
+/* Event functions */
+void ResetEvents (void);
+
+/* Weapon functions */
+void InitWeapons (void);
+void Weapon (void);
+
+/* Mission functions */
+void ReadMission (const char *msn);
+const char *PlanetName (const char *s);
+const char *PlanetNewname (const char *s);
+void Include (void);
+int PushFD (void);
+void PlanetHidden (void);
+void PlanetReposition (void);
+double PlanetRadius (void);
+void PlanetMap (void);
+void PlanetOblicity (void);
+void WeaponColor (void);
+void Planet (void);
+
+/* Token functions */
+void UnrecognizedToken (void);
+void Object (void);
+void Waypoint (void);
+void AddWaypoint (const double v[3]);
+void Briefing (void);
+int CursorObject (void);
+int CursorPlanet (void);
+void Player (void);
+
+/* Object functions */
+void ObjHidden (int t, int h);
+void ObjInvisible (int t, int i);
+void ObjFriendly (int t, int f);
+void ObjWeapon (int t, int w);
+void ObjName (int t, char *name);
+int ObjModel (int t);
+int ObjScore (int t);
+int ObjStrategy (int t);
+double ObjSpeed (int t);
+double ObjShieldregen (int t);
+double ObjTurnrate (int t);
+double ObjMaxshields (int t);
+
+/* Model functions */
+int LoadModel (const char *name);
+void DrawModels (void);
+void flop (int t);
+void Vertex (int v);
+void Normal (int t);
+void ModelBounds (int m);
+void ScaleModel (int m);
+void MakeStrips (void);
+int FindTriangle (void);
+int FindAdjacent (int t);
+int Veq (int v1, int v2);
+int AddVertex (const double v[3]);
+
+/* AC3D functions */
+int LoadAC3D (const char *name);
+
+/* Vector functions */
+void Vdiv (double a[3], const double b[3], double s);
+
+/* Event functions */
+void EvName (int e, char *name);
+int EvTrigger (int e);
+int EvAction (int e);
+double EvValue (int e);
+void Event (void);
+int FindEvent (void);
+
+/* Weapon functions */
+void WeaponRanges (void);
+void WeaponIndex (void);
+void WeaponName (void);
+void WeaponSpeed (void);
+void WeaponYield (void);
+void WeaponIdle (void);
+void WeaponExpire (void);
+void WeaponRenderer (void);
+
+/* Planet functions */
+void MakePlanetList (int p);
+void ReadPlanetTexture (int p);
+void ResetPlanets (void);
+int InsidePlanet (const double pos[3]);
+void PositionPlanets (void);
+void RandomPlanets (void);
+void MakeSunList (void);
+void Sphere (double r, int slices, int sectors);
+void DrawSplash (void);
+void MakePlanetLists (void);
+void DrawPlanet (int p);
+void DrawOrbits (void);
+void MakeOrbitLists (void);
+
+/* Waypoint functions */
+void InitWaypoints (void);
+
+/* Token functions */
+int GetToken (void);
+
+/* Boom functions */
+void Boom (const double v[3], double size);
+
+/* Planet functions */
+int FindPlanetByName (const char *name);
+int InsidePlanet (const double pos[3]);
+
+/* HUD / Radar functions */
+void InitRadar (void);
+void MakeRadarCircleList (void);
+void Radar (void);
+void Throttle (void);
+void PlayerVel (void);
+void TargetStuff (void);
+void ShowWeapon (void);
+void WaypointStuff (void);
+void Shields (void);
+void DisplayConsole (void);
+void DrawMessage (void);
+void DrawLock (void);
+void DrawMotionCursors (void);
+void DrawWaypoint (void);
+void Normalize (double v[3]);
+
+/* Planet stuff */
+void PlanetStuff (void);
+void RadarPlanets (void);
+void RadarTargets (void);
+void RadarMissiles (void);
+
+/* World functions */
+void Gravity (double deltav[3], const double pos[3]);
+void PieceOfJunk (double x, double y, double z);
+void LookAt (const double view[3], const double up[3]);
+void RotateAbout (double vp[3], const double v[3], const double n[3], double theta);
+void ShowPlanetNames (void);
+void ShowTargetNames (void);
+void ShowNames (void);
+void RadarWaypoint (void);
+
+/* Missile functions */
+void MoveMissiles (void);
+void DestroyMissile (int m);
+void DrawMissile (int m);
+void DrawMissile0 (int m);
+void DrawMissile1 (int m);
+void DrawMissile2 (int m);
+void DrawMissile3 (int m);
+void DrawMissile4 (int m);
+int MissileHitPlayer (int m);
+int MissileHitTarget (int m, int t);
+
+/* More HUD functions */
+void DrawRadarCircle (void);
+void DrawPlanetLock (void);
+int Aim (double vtarg[3], const double pos0[3], const double vel0[3], const double pos1[3], const double vel1[3], double vel);
+void TargetShields (int t);
+
+/* Keyboard functions */
+void InitKeyboard (void);
+void Keyboard (void);
+int KeyState (int k);
+int SpecKeyState (int k);
+
+/* Network functions */
+void ShutdownNetwork (void);
+void QueuePositionReport (void);
+void SendFlags (int c);
+
+/* Screenshot functions */
+void ScreenShot (void);
+
+/* Lock functions */
+void LockNext (void);
+void LockPrev (void);
+void LockNearest (void);
+
+/* Player functions */
+void PlayerFires (void);
+
+/* Save functions */
+int LoadGameByKey (int k);
+void AddSave (const char *fn);
+int PopFD (void);
+void RotateTokens (void);
+void Cursor (void);
+void LoadGame (void);
+
+/* Waypoint functions */
+void NextWaypoint (void);
+void PrevWaypoint (void);
+
+/* Prefs functions */
+void WritePrefs (void);
+
+/* Mouse functions */
+void InitMouse (void);
+
+/* Model functions */
+void InitModels (void);
+void ResetModels (void);
+
+/* Missile functions */
+void InitMissiles (void);
+
+/* Boom functions */
+void InitBooms (void);
+
+/* Light functions */
+void InitLights (void);
+
+/* Event functions */
+void InitEvents (void);
+
+/* Log functions */
+void InitLog (void);
+
+/* Prefs functions */
+void ReadPrefs (void);
+
+/* Stars functions */
+void ReadStars (void);
+
+/* Console functions */
+void InitConsole (void);
+
+/* Draw functions */
+void DrawTargets (void);
+void DrawBooms (void);
+void DrawRings (void);
+void DrawPlanets (void);
+void DrawMissiles (void);
+void Junk (void);
+void DrawWorld (void);
+
+/* HUD functions */
+void Hud (void);
+
+/* Player functions */
+void UpdatePlayer (void);
+
+/* Target functions */
+void MoveTargets (void);
+
+/* Event functions */
+void DoEvents (void);
+
+/* Stars functions */
+void DrawStars (void);
+
+/* Network functions */
+void DoNetwork (void);
+
+/* Joystick functions */
+void JoyStick (void);
+
+/* Mouse functions */
+void DoMouse (void);
+
+/* Planet functions */
+void MovePlanets (void);
+void InitPlanets (void);
+
+/* AC3D functions */
+void InitTextures (void);
+
+/* Rings functions */
+void InitRings (void);
+void ReadRingTexture (int r);
+void MakeRingList (int r);
+
+/* HUD functions */
+void InitHud (void);
+
+/* Network functions */
+void InitNetwork (void);
+void NetClientFires (int client, int weapon);
+char EncUnitFloat (double d);
+double DecUnitFloat (char c);
+int RespawnOkay (const double v[3]);
+int FindEndian (void);
+void EncFloat (double d, char *c);
+double DecFloat (unsigned char *c);
+
+/* Timer functions */
+void DeltaTime (void);
+
+/* Light functions */
+void Lights (void);
+
+/* Stars functions */
+void MakeStarList (void);
+
+/* Timer functions */
+void InitTimer (void);
+
+/* Stuff functions */
+void InitStuff (void);
+
+/* Window functions */
+void OpenWindow (int argc, char **argv);
+
+/* Message functions */
+void InitMessage (void);
+
+/* Joystick functions */
+void InitJoy (void);
+
+/* Server functions */
+void DropClient (int c);
+void ShutdownServer (void);
+void DoClient (void);
+void XmitBinaryPacket (int socket, const char *buf, int len);
+int BecomeClient (const char *s);
+void ReportPosition (void);
+void ServerPositionShort (const char *pkt);
+void ServerMessage (const char *pkt);
+void ServerWelcome (const char *pkt);
+void DecodeBinaryPacket (char *pkt, char *fmt, ...);
+void PositionLong (int c, const double pos[3], const double vel[3], const double view[3], const double up[3], double move_up, double move_down, double move_right, double move_left, double move_pitchright, double move_pitchleft);
+void ServerPing (const char *pkt);
+void ServerData (char *buf, int n);
+void ServerByte (char c);
+void ServerPacket (const char *pkt);
+void CheckForClient (void);
+void DoThisClient (int c);
+void ReadFromClient (int c);
+void SendToClient (int c, const char *pkt);
+void SendPosition (int clnt, int c);
+void SendRollCall (int c);
+void ClientData (int c, const char *buf, int n);
+void ClientByte (int c, char b);
+void ClientPacket (int c, const char *pkt);
+void ClientBinaryPacket (int c, const unsigned char *pkt);
+void ClientPosition (int c, const char *pkt, int urgent);
+void ClientFire (int c, const char *pkt);
+void ClientPing (int c, const char *pkt);
+void ClientChat (int c, const char *msg);
+void ClientName (int c, const char *pkt);
+void ClientModel (int c, const char *pkt);
+void ClientVersion (int c, const char *pkt);
+void ClientBinaryPosition (int c, const unsigned char *pkt, int urgent);
+void ClientBinaryPing (int c, const char *pkt);
+void SendPositions (int clnt);
+void SendPositionShort (int clnt, int c);
+void SendPositionLong (int clnt, int c);
+void SendBinaryVacant (int c);
+void SendFlags (int c);
+void DoServer (void);
+int InitClientTarget (void);
+int FindClient (void);
+void ServerBinaryVacant (const char *pkt);
+void BinaryPositionShort (const unsigned char *pkt);
+void BinaryPositionLong (const unsigned char *pkt);
+void ServerGbye (const char *pkt);
+void ServerCMSG (const char *pkt);
+void ServerFlag (const char *pkt);
+void ServerModel (const char *pkt);
+void ServerBinaryPacket (const unsigned char *pkt);
+void ServerPlanet (const char *pkt);
+void ServerResetPlanets (const char *pkt);
+void ServerName (const char *pkt);
+void ServerHelo (const char *pkt);
+void ServerVacant (const char *pkt);
+void ServerMHit (const char *pkt);
+void ServerMDie (const char *pkt);
+void ServerCrater (const char *pkt);
+void ServerFire (const char *pkt);
+void PositionShort (int c, const double pos[3], const double vel[3]);
+void ServerPositionLong (const char *pkt);
+void BecomeServer (void);
+void ShutdownClient (void);
+void ShowClients (void);
+void PrintCompression (void);
+
+/* Console functions */
+void GetText (char *prompt, void (*func)(void));
+
+/* Network helper functions */
+void NetDestroyClient (int cv, int ck);
+int FindClientByTarget (int t);
+void NetPlayerDies (void);
+void NetHitTarget (int t, int m);
+void NetDestroyTarget (int t, int m);
+
+/* Player functions */
+void InitPlayer (void);
+int ViewLock (void);
+
+/* Vector functions */
+void Vadd (double a[3], const double b[3], const double c[3]);
 
 EXTERN	int ScreenWidth, ScreenHeight;
 EXTERN	double fov;
@@ -732,6 +1188,13 @@ EXTERN struct
 
 /* Binary packet types.  HIGH BIT MUST BE SET! */
 #define PKT_POSS (0x80)		/* Short position */
+/* AC3D functions */
+int FindModel (void);
+void ScanForTextures (void);
+int LoadTexture (char *s);
+
+void MaintainNormal (int i, float n[3]);
+
 #define PKT_POSL (0x81)		/* Long position */
 #define PKT_POSU (0x82)		/* Urgent position */
 #define PKT_POSN (0x83)		/* Regular position */

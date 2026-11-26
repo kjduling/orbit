@@ -58,7 +58,7 @@ int FindClient()
 	return (-1);
 }
 
-DoClient()
+void DoClient (void)
 /*
  *  Handle ORBIT client duties
  */
@@ -157,9 +157,7 @@ DoClient()
 	ServerData (buf, r);
 }
 
-ServerData (buf, n)
-int n;
-char *buf;
+void ServerData (char *buf, int n)
 /*
  *  Separate incoming data into packets
  */
@@ -192,8 +190,7 @@ char *buf;
 #endif
 }
 
-ServerByte (c)
-char c;
+void ServerByte (char c)
 /*
  *  Process one byte from server
  */
@@ -231,8 +228,7 @@ char c;
 	}
 }
 
-ServerPacket (pkt)
-char *pkt;
+void ServerPacket (const char *pkt)
 /*
  *  Handle a packet from the server
  */
@@ -358,8 +354,7 @@ char *pkt;
 	}
 }
 
-ServerPing (pkt)
-char *pkt;
+void ServerPing (const char *pkt)
 /*
  *  Handle ping packet from server
  */
@@ -368,8 +363,7 @@ char *pkt;
 	SendASCIIPacket (clientme.socket, pkt);
 }
 
-ServerBinaryPing (pkt)
-char *pkt;
+void ServerBinaryPing (const char *pkt)
 /*
  *  Handle binary ping packet
  */
@@ -383,8 +377,7 @@ char *pkt;
 	SendBinaryPacket (clientme.socket, "cF", PKT_PING, t);
 }
 
-ServerMessage (pkt)
-char *pkt;
+void ServerMessage (const char *pkt)
 /*
  *  Text message from server
  */
@@ -396,8 +389,7 @@ char *pkt;
 	}
 }
 
-ServerWelcome (pkt)
-char *pkt;
+void ServerWelcome (const char *pkt)
 /*
  *  Server says hello and gives us our client number
  */
@@ -420,7 +412,7 @@ char *pkt;
 	target[t].hidden = target[t].invisible = 1;
 }
 
-ReportPosition()
+void ReportPosition (void)
 /*
  *  Report my position
  */
@@ -472,8 +464,7 @@ ReportPosition()
 #endif
 }
 
-ServerPositionShort (pkt)
-char *pkt;
+void ServerPositionShort (const char *pkt)
 /*
  *  The server is sending a client's short position report
  */
@@ -493,9 +484,7 @@ char *pkt;
 	PositionShort (c, pos, vel);
 }
 
-PositionShort (c, pos, vel)
-int c;
-double pos[3], vel[3];
+void PositionShort (int c, const double pos[3], const double vel[3])
 /*
  *  Process short position report
  */
@@ -531,8 +520,7 @@ double pos[3], vel[3];
 	}
 }
 
-ServerPositionLong (pkt)
-char *pkt;
+void ServerPositionLong (const char *pkt)
 /*
  *  The server is sending a client's long position report
  */
@@ -557,12 +545,7 @@ char *pkt;
 		move_left, move_pitchright, move_pitchleft);
 }
 
-PositionLong (c, pos, vel, view, up, move_up, move_down, move_right, move_left,
-	move_pitchright, move_pitchleft)
-int c;
-double pos[3], vel[3], view[3], up[3];
-double move_up, move_down, move_right, move_left;
-double move_pitchright, move_pitchleft;
+void PositionLong (int c, const double pos[3], const double vel[3], const double view[3], const double up[3], double move_up, double move_down, double move_right, double move_left, double move_pitchright, double move_pitchleft)
 /*
  *  Process a long position report
  */
@@ -620,8 +603,7 @@ double move_pitchright, move_pitchleft;
 	}
 }
 
-ServerMHit (pkt)
-char *pkt;
+void ServerMHit (const char *pkt)
 /*
  *  We were hit by a missile
  */
@@ -643,8 +625,7 @@ char *pkt;
 	if (player.shields < 0.0) player.shields = 0.0;
 }
 
-ServerMDie (pkt)
-char *pkt;
+void ServerMDie (const char *pkt)
 /*
  *  Someone was killed.  Hope it wasn't me!
  */
@@ -687,8 +668,7 @@ char *pkt;
 	CheckLock();
 }
 
-ServerCrater (pkt)
-char *pkt;
+void ServerCrater (const char *pkt)
 /*
  *  Someone hit a planet.  Hope it wasn't me!
  */
@@ -729,8 +709,7 @@ char *pkt;
 	CheckLock();
 }
 
-ServerFire (pkt)
-char *pkt;
+void ServerFire (const char *pkt)
 /*
  *  Someone nearby has fired a missile
  */
@@ -752,8 +731,7 @@ char *pkt;
 		0, w, t);
 }
 
-ServerPlanet (pkt)
-char *pkt;
+void ServerPlanet (const char *pkt)
 /*
  *  Server sends the position of a planet
  */
@@ -771,8 +749,7 @@ char *pkt;
 	if ((p >= 0) && (p < NPLANETS)) planet[p].theta = theta;
 }
 
-ServerBinaryPlanet (pkt)
-char *pkt;
+void ServerBinaryPlanet (const char *pkt)
 /*
  *  Server sends the position of a planet in binary
  */
@@ -787,8 +764,7 @@ char *pkt;
 	if ((p >= 0) && (p < NPLANETS)) planet[p].theta = theta;
 }
 
-ServerResetPlanets (pkt)
-char *pkt;
+void ServerResetPlanets (const char *pkt)
 /*
  *  Server done sending planet positions
  */
@@ -796,8 +772,7 @@ char *pkt;
 	PositionPlanets();
 }
 
-ServerName (pkt)
-char *pkt;
+void ServerName (const char *pkt)
 /*
  *  Server sends us the name of an active client
  */
@@ -839,8 +814,7 @@ char *pkt;
 	client[c].frags = f;
 }
 
-ServerHelo (pkt)
-char *pkt;
+void ServerHelo (const char *pkt)
 /*
  *  A new client has joined the game
  */
@@ -876,8 +850,7 @@ char *pkt;
 	strcpy (target[t].name, buf);
 }
 
-ServerVacant (pkt)
-char *pkt;
+void ServerVacant (const char *pkt)
 /*
  *  Server tells us about an unused client slot
  */
@@ -908,8 +881,7 @@ char *pkt;
 	client[c].target = (-1);
 }
 
-ServerGbye (pkt)
-char *pkt;
+void ServerGbye (const char *pkt)
 /*
  *  Someone has left the game
  */
@@ -944,8 +916,7 @@ char *pkt;
 	client[c].target = (-1);
 }
 
-ServerCMSG (pkt)
-char *pkt;
+void ServerCMSG (const char *pkt)
 /*
  *  Server has a console message for us
  */
@@ -960,8 +931,7 @@ char *pkt;
 	if (sound) PlayAudio (SOUND_COMM);
 }
 
-ServerFlag (pkt)
-char *pkt;
+void ServerFlag (const char *pkt)
 /*
  *  Game flags from server
  */
@@ -991,8 +961,7 @@ void DoConnect (void)
 	BecomeClient (text.buf);
 }
 
-ServerModel (pkt)
-char *pkt;
+void ServerModel (const char *pkt)
 /*
  *  Set client model
  */
@@ -1029,8 +998,7 @@ char *pkt;
 	}
 }
 
-ServerBinaryPacket (pkt)
-unsigned char *pkt;
+void ServerBinaryPacket (const unsigned char *pkt)
 /*
  *  Handle binary packet from server
  */
@@ -1065,8 +1033,7 @@ unsigned char *pkt;
 	}
 }
 
-BinaryPositionShort (pkt)
-unsigned char *pkt;
+void BinaryPositionShort (const unsigned char *pkt)
 /*
  *  Binary short position report
  */
@@ -1078,8 +1045,7 @@ unsigned char *pkt;
 	PositionShort (c, pos, vel);
 }
 
-BinaryPositionLong (pkt)
-unsigned char *pkt;
+void BinaryPositionLong (const unsigned char *pkt)
 /*
  *  Binary long position report
  */
@@ -1098,8 +1064,7 @@ unsigned char *pkt;
 		move_pitchright, move_pitchleft);
 }
 
-ServerBinaryVacant (pkt)
-char *pkt;
+void ServerBinaryVacant (const char *pkt)
 /*
  *  Server tells us which clients are in use
  */

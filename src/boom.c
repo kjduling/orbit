@@ -21,7 +21,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "orbit.h"
 
-InitBooms()
+void InitBooms (void)
 /*
  *  Initiliaze explosions
  */
@@ -81,8 +81,7 @@ int FindBoom()
 	return (oldest);
 }
 
-DestroyBoom (b)
-int b;
+void DestroyBoom (int b)
 /*
  *  Mark boom as unused
  */
@@ -93,8 +92,7 @@ int b;
 	DestroyLight (boom[b].light);
 }
 
-Boom (v, size)
-double v[3], size;
+void Boom (const double v[3], double size)
 /*
  *  There was an explosion at coordinates v[]
  */
@@ -126,7 +124,7 @@ double v[3], size;
 	if (sound) PlayAudio (SOUND_BOOM);
 }
 
-DrawBooms()
+void DrawBooms (void)
 /*
  *  Draw the explosions
  */
@@ -140,8 +138,7 @@ DrawBooms()
 	}
 }
 
-DrawBoom (b)
-int b;
+void DrawBoom (int b)
 /*
  *  Draw this explosion
  */

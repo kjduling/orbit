@@ -53,7 +53,7 @@ static void MouseActive (int x, int y)
 	mouse.y = y;
 }
 
-InitMouse()
+void InitMouse (void)
 /*
  *  Initialize the mouse
  */
@@ -72,7 +72,7 @@ InitMouse()
 	}
 }
 
-DoMouse()
+void DoMouse (void)
 /*
  *  Check for mouse movement
  */

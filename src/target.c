@@ -21,7 +21,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "orbit.h"
 
-InitTargets()
+void InitTargets (void)
 /*
  *  Set up targets
  */
@@ -80,8 +80,7 @@ int FindTarget()
 	return (oldest);
 }
 
-int FindTargetByName (name)
-char *name;
+int FindTargetByName (const char *name)
 {
 	int t;
 
@@ -97,8 +96,7 @@ char *name;
 	return (-1);
 }
 
-PlaceTarget (x, y, z)
-double x, y, z;
+void PlaceTarget (double x, double y, double z)
 /*
  *  Put a brand new target somewhere
  */
@@ -142,7 +140,7 @@ double x, y, z;
 	target[t].list = model[0].list;
 }
 
-PlaceRandomTarget()
+void PlaceRandomTarget (void)
 /*
  *  Put a target somewhere reasonable, randomly
  */
@@ -158,8 +156,7 @@ PlaceRandomTarget()
 	PlaceTarget (x, y, z);
 }
 
-DestroyTarget (t)
-int t;
+void DestroyTarget (int t)
 /*
  *  Destroy specified target
  */
@@ -188,7 +185,7 @@ int t;
 
 static float lmodel_ambient[] = { 0.1, 0.1, 0.1, 1.0 };
 
-DrawTargets ()
+void DrawTargets (void)
 /*
  *  Draw all the targets
  */
@@ -208,8 +205,7 @@ DrawTargets ()
 	glShadeModel (GL_SMOOTH);
 }
 
-DrawTarget (i)
-int i;
+void DrawTarget (int i)
 /*
  *  Draw this target
  */
@@ -265,7 +261,7 @@ int i;
 	glPopMatrix();
 }
 
-MoveTargets()
+void MoveTargets (void)
 /*
  *  Move all the targets
  */
@@ -296,8 +292,7 @@ MoveTargets()
 	}
 }
 
-MoveTarget (t)
-int t;
+void MoveTarget (int t)
 /*
  *  Move this target
  */
@@ -427,8 +422,7 @@ int t;
 		target[t].shields = target[t].maxshields;
 }
 
-TargetFiresMissile (t)
-int t;
+void TargetFiresMissile (int t)
 /*
  *  Target t tries to fire missile at player
  */
@@ -442,7 +436,7 @@ int t;
 	}
 }
 
-ShowTargetNames()
+void ShowTargetNames (void)
 {
 	int t;
 	char v, buf[128];
@@ -480,8 +474,7 @@ ShowTargetNames()
 	}
 }
 
-int HitTarget (m)
-int m;
+int HitTarget (int m)
 /*
  *  See if missile m hit any target.  -1 if not.
  */

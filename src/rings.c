@@ -21,7 +21,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "orbit.h"
 
-InitRings()
+void InitRings (void)
 /*
  *  Initialize rings
  */
@@ -60,8 +60,7 @@ InitRings()
 	}
 }
 
-ReadRingTexture (r)
-int r;
+void ReadRingTexture (int r)
 /*
  *  Read texture for planetary rings
  */
@@ -123,8 +122,7 @@ int r;
 
 static float MaterialColor[] = {1.0, 1.0, 1.0, 1.0};
 
-MakeRingList (r)
-int r;
+void MakeRingList (int r)
 /*
  *  Make the display list for planetary rings
  */
@@ -229,7 +227,7 @@ int r;
 
 float TransColor[4] = {1.0, 1.0, 1.0, 0.5};
 	
-DrawRings()
+void DrawRings (void)
 /*
  *  Render those pretty rings
  */

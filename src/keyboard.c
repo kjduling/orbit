@@ -158,7 +158,7 @@ int k;
 	return (j);
 }
 
-InitKeyboard()
+void InitKeyboard (void)
 /*
  *  Initialize the keyboard
  */
@@ -179,7 +179,7 @@ InitKeyboard()
 	glutSpecialUpFunc (SpecUp);
 }
 
-Keyboard()
+void Keyboard (void)
 /*
  *  Read the keyboard
  */
@@ -316,7 +316,7 @@ Keyboard()
 			{
 				Cprint ("Gravity OFF");
 			}
-			if (am_server) SendFlags();
+			if (am_server) SendFlags(0);
 		}
 	}
 
@@ -491,7 +491,7 @@ Keyboard()
 			else
 				Cprint ("ARCADE flight model");
 
-			if (am_server) SendFlags();
+			if (am_server) SendFlags(0);
 		}
 	}
 
@@ -668,7 +668,7 @@ Keyboard()
 	}
 }
 
-PrintCompression()
+void PrintCompression (void)
 {
 	if (compression >= 1.0)
 	{

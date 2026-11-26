@@ -39,7 +39,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  All sorts of stuff the server does
  */
 
-DoServer()
+void DoServer (void)
 /*
  *  I am an ORBIT server
  */
@@ -56,8 +56,7 @@ DoServer()
 	}
 }
 
-DoThisClient (c)
-int c;
+void DoThisClient (int c)
 /*
  *  Server handles client c
  */
@@ -89,12 +88,11 @@ int c;
 	ReadFromClient (c);
 
 	/* Send anything we have to send to this client */
-	SendToClient (c);
+	SendToClient (c, "");
 
 }
 
-SendToClient (c)
-int c;
+void SendToClient (int c, const char *pkt)
 /*
  *  Send anything we have to send to this client
  */
@@ -140,8 +138,7 @@ int c;
 **/
 }
 
-ReadFromClient (c)
-int c;
+void ReadFromClient (int c)
 /*
  *  See if this client has anything to say to us
  */
@@ -213,9 +210,7 @@ int c;
 	ClientData (c, buf, r);
 }
 
-ClientData (c, buf, n)
-int c, n;
-char *buf;
+void ClientData (int c, const char *buf, int n)
 /*
  *  Separate incoming data into packets
  */
@@ -247,9 +242,7 @@ char *buf;
 #endif
 }
 
-ClientByte (c, b)
-int c;
-char b;
+void ClientByte (int c, char b)
 /*
  *  Process one byte from server
  */
@@ -287,7 +280,7 @@ char b;
 	}
 }
 
-CheckForClient()
+void CheckForClient (void)
 /*
  *  Look for a new network client
  */
@@ -401,9 +394,7 @@ CheckForClient()
 	}
 }
 
-ClientPacket (c, pkt)
-int c;
-char *pkt;
+void ClientPacket (int c, const char *pkt)
 /*
  *  Handle packet from this client
  */
@@ -481,9 +472,7 @@ char *pkt;
 	}
 }
 
-ClientBinaryPacket (c, pkt)
-int c;
-unsigned char *pkt;
+void ClientBinaryPacket (int c, const unsigned char *pkt)
 /*
  *  Binary packet from client c
  */
@@ -509,9 +498,7 @@ unsigned char *pkt;
 	}
 }
 
-ClientPing (c, pkt)
-int c;
-char *pkt;
+void ClientPing (int c, const char *pkt)
 /*
  *  Handle ping packet from client
  */
@@ -545,9 +532,7 @@ char *pkt;
 	}
 }
 
-ClientBinaryPing (c, pkt)
-int c;
-char *pkt;
+void ClientBinaryPing (int c, const char *pkt)
 /*
  *  Handle binary ping packet from client
  */
@@ -576,7 +561,7 @@ char *pkt;
 	}
 }
 
-ShowClients ()
+void ShowClients (void)
 /*
  *  Give list of clients
  */
@@ -626,9 +611,7 @@ ShowClients ()
 	Mprint (buf);
 }
 
-ClientName (c, pkt)
-int c;
-char *pkt;
+void ClientName (int c, const char *pkt)
 /*
  *  Set client name
  */
@@ -654,9 +637,7 @@ char *pkt;
 	}
 }
 
-ClientModel (c, pkt)
-int c;
-char *pkt;
+void ClientModel (int c, const char *pkt)
 /*
  *  Set client model
  */
@@ -691,9 +672,7 @@ char *pkt;
 	}
 }
 
-ClientPosition (c, pkt, urgent)
-int c, urgent;
-char *pkt;
+void ClientPosition (int c, const char *pkt, int urgent)
 /*
  *  Client c is telling us where it is
  */
@@ -738,9 +717,7 @@ char *pkt;
 	}
 }
 
-ClientBinaryPosition (c, pkt, urgent)
-int c, urgent;
-unsigned char *pkt;
+void ClientBinaryPosition (int c, const unsigned char *pkt, int urgent)
 /*
  *  Client c is telling us where it is
  */
@@ -782,9 +759,7 @@ unsigned char *pkt;
 	}
 }
 
-ClientVersion (c, pkt)
-int c;
-char *pkt;
+void ClientVersion (int c, const char *pkt)
 /*
  *  Client c is telling us what version it is running
  */
@@ -811,9 +786,7 @@ char *pkt;
 	}
 }
 
-ClientFire (c, pkt)
-int c;
-char *pkt;
+void ClientFire (int c, const char *pkt)
 /*
  *  Client c has sent a fire packet
  */
@@ -838,8 +811,7 @@ char *pkt;
 	NetClientFires (c, w);
 }
 
-SendPositions (clnt)
-int clnt;
+void SendPositions (int clnt)
 /*
  *  THIS IS NOT CALLED!
  *
@@ -879,8 +851,7 @@ int clnt;
 	}
 }
 
-SendPosition (clnt, c)
-int clnt, c;
+void SendPosition (int clnt, int c)
 /*
  *  Report c's position to clnt
  */
@@ -907,8 +878,7 @@ int clnt, c;
 	}
 }
 
-SendPositionShort (clnt, c)
-int clnt, c;
+void SendPositionShort (int clnt, int c)
 /*
  *  Send short position of client c to client clnt
  */
@@ -928,8 +898,7 @@ int clnt, c;
 #endif
 }
 
-SendPositionLong (clnt, c)
-int clnt, c;
+void SendPositionLong (int clnt, int c)
 /*
  *  Send long position of client c to client clnt
  */
@@ -957,8 +926,7 @@ int clnt, c;
 #endif
 }
 
-SendPlanets (c)
-int c;
+void SendPlanets (int c)
 /*
  *  Send planet positions to client
  */
@@ -977,7 +945,7 @@ int c;
 	SendASCIIPacket (client[c].socket, "RPLN");
 }
 
-SendRollCall (c)
+void SendRollCall (int c)
 /*
  *  Send roll call to client c
  */
@@ -1035,7 +1003,7 @@ SendRollCall (c)
 	SendPlanets (c);
 }
 
-SendBinaryVacant (c)
+void SendBinaryVacant (int c)
 /*
  *  Send binary vacancy report to client c
  */
@@ -1061,9 +1029,7 @@ SendBinaryVacant (c)
 	SendBinaryPacket (client[c].socket, "ccc", PKT_VCNT, i1, i2);
 }
 
-ClientChat (c, pkt)
-int c;
-char *pkt;
+void ClientChat (int c, const char *pkt)
 /*
  *  Client sent chat message
  */
@@ -1088,12 +1054,12 @@ char *pkt;
 	}
 }
 
-SendFlags()
+void SendFlags (int c)
 /*
  *  Send gravity, etc., flags to clients
  */
 {
-	int c, f;
+	int f;
 
 	/* Set flags */
 	f = 0;

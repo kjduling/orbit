@@ -40,7 +40,7 @@ static GLubyte throt_stipple[] = {
 	0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff
 	};
 
-InitHud()
+void InitHud (void)
 /*
  *  Initialize the HUD
  */
@@ -95,7 +95,7 @@ InitHud()
 static GLubyte center_cursor[8] =
 	{ 0x10, 0x10, 0x00, 0xc6, 0x00, 0x10, 0x10, 0x00 };
 
-Hud()
+void Hud (void)
 /*
  *  Show the Heads Up Display
  */
@@ -208,8 +208,7 @@ Hud()
 	glEnable (GL_LIGHTING);
 }
 
-RadarCoords (v, x, y)
-double v[3], *x, *y;
+void RadarCoords (const double v[3], double *x, double *y)
 /*
  *  Compute the two-D radar coordinates of an object
  */
@@ -258,7 +257,7 @@ double v[3], *x, *y;
 	*y = radar.fcenter[1] + radar.fradius * r * radarCOS;
 }
 
-Radar()
+void Radar (void)
 /*
  *  Display the Wing Commander-like radar
  */
@@ -273,7 +272,7 @@ Radar()
 	RadarWaypoint();
 }
 
-InitRadar()
+void InitRadar (void)
 /*
  *  Set up the radar coordinates
  */
@@ -288,12 +287,12 @@ InitRadar()
 	radar.radius = (int) radar.fradius;
 }
 
-DrawRadarCircle()
+void DrawRadarCircle (void)
 {
 	glCallList (radar.list);
 }
 
-MakeRadarCircleList()
+void MakeRadarCircleList (void)
 /*
  *  Define the radar circle list
  */
@@ -393,7 +392,7 @@ MakeRadarCircleList()
 	glEndList();
 }
 
-RadarPlanets()
+void RadarPlanets (void)
 /*
  *  Draw the planets on the radar
  */
@@ -432,7 +431,7 @@ RadarPlanets()
 	}
 }
 
-RadarTargets()
+void RadarTargets (void)
 /*
  *  Draw the targets on the radar
  */
@@ -483,7 +482,7 @@ RadarTargets()
 	glEnd();
 }
 
-RadarMissiles()
+void RadarMissiles (void)
 /*
  *  Draw the missiles on the radar
  */
@@ -511,7 +510,7 @@ RadarMissiles()
 	glEnd();
 }
 
-RadarWaypoint()
+void RadarWaypoint (void)
 /*
  *  Draw the current waypoint
  */
@@ -529,7 +528,7 @@ RadarWaypoint()
 	glEnd();
 }
 
-LockNearest()
+void LockNearest (void)
 /*
  *  Lock onto the nearest target
  */
@@ -604,7 +603,7 @@ LockNearest()
 	}
 }
 
-LockNext()
+void LockNext (void)
 /*
  *  Lock onto next target
  */
@@ -681,7 +680,7 @@ LockNext()
 	lock.target = old;
 }
 
-LockPrev()
+void LockPrev (void)
 /*
  *  Lock onto previous target
  */
@@ -757,7 +756,7 @@ LockPrev()
 	lock.target = old;
 }
 
-CheckLock()
+void CheckLock (void)
 /*
  *  Sanity checks on the locked target
  */
@@ -810,7 +809,7 @@ static GLubyte motion_cursor[8] =
 static GLubyte waypoint_cursor[8] =
 	{ 0x3c, 0x00, 0x81, 0x81, 0x81, 0x81, 0x00, 0x3c };
 
-DrawLock()
+void DrawLock (void)
 /*
  *  Draw the lock cursor
  */
@@ -879,7 +878,7 @@ DrawLock()
 	}
 }
 
-DrawPlanetLock()
+void DrawPlanetLock (void)
 {
 	int p;
 	char v;
@@ -903,7 +902,7 @@ DrawPlanetLock()
 	}
 }
 
-DrawWaypoint()
+void DrawWaypoint (void)
 {
 	int w;
 	char v;
@@ -925,7 +924,7 @@ DrawWaypoint()
 	}
 }
 
-DrawMotionCursors()
+void DrawMotionCursors (void)
 /*
  *  Show forward and reverse motion
  */
@@ -967,8 +966,7 @@ DrawMotionCursors()
 	}
 }
 
-int Aim (vtarg, pos0, vel0, pos1, vel1, vel)
-double vtarg[3], pos0[3], vel0[3], pos1[3], vel1[3], vel;
+int Aim (double vtarg[3], const double pos0[3], const double vel0[3], const double pos1[3], const double vel1[3], double vel)
 /*
  *  Something at position pos0, with velocity vector vel0,
  *  wants to shoot a missile with velocity "vel" at a target
@@ -1061,7 +1059,7 @@ double vtarg[3], pos0[3], vel0[3], pos1[3], vel1[3], vel;
 	return (1);
 }
 
-ArcadeThrottle()
+void ArcadeThrottle (void)
 /*
  *  Draw the throttle for arcade mode
  */
@@ -1114,7 +1112,7 @@ ArcadeThrottle()
 	}
 }
 
-Throttle()
+void Throttle (void)
 /*
  *  Draw the throttle
  */
@@ -1188,7 +1186,7 @@ Throttle()
 	}
 }
 
-TargetStuff()
+void TargetStuff (void)
 /*
  *  Show stuff about the locked target
  */
@@ -1230,7 +1228,7 @@ TargetStuff()
 	}
 }
 
-WaypointStuff()
+void WaypointStuff (void)
 {
 	int w;
 	double r, v[3];
@@ -1247,7 +1245,7 @@ WaypointStuff()
 	Print (GLUT_BITMAP_HELVETICA_10, buf);
 }
 
-PlayerVel()
+void PlayerVel (void)
 {
 	double r;
 	char buf[64];
@@ -1269,7 +1267,7 @@ PlayerVel()
 	Print (GLUT_BITMAP_HELVETICA_10, buf);
 }
 
-PlanetStuff()
+void PlanetStuff (void)
 {
 	int p;
 	double r;
@@ -1291,7 +1289,7 @@ PlanetStuff()
 	Print (GLUT_BITMAP_HELVETICA_10, buf);
 }
 
-Shields()
+void Shields (void)
 /*
  *  Draw the shield status
  */
@@ -1349,7 +1347,7 @@ Shields()
 	glDisable (GL_POLYGON_STIPPLE);
 }
 
-ShowWeapon()
+void ShowWeapon (void)
 /*
  *  Show the current weapon
  */
@@ -1367,8 +1365,7 @@ ShowWeapon()
 	Print (GLUT_BITMAP_HELVETICA_10, weapon[player.weapon].name);
 }
 
-TargetShields (t)
-int t;
+void TargetShields (int t)
 /*
  *  Draw the target's shield status
  */

@@ -25,7 +25,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Stuff to implement events
  */
 
-InitEvents ()
+void InitEvents (void)
 /*
  *  Initialize events
  */
@@ -54,7 +54,7 @@ InitEvents ()
 	}
 }
 
-ResetEvents ()
+void ResetEvents (void)
 /*
  *  Re-Initialize events
  */
@@ -86,7 +86,7 @@ ResetEvents ()
 	}
 }
 
-int FindEvent()
+int FindEvent (void)
 /*
  *  Find unused event
  */
@@ -126,8 +126,7 @@ int FindEvent()
 	exit (0);
 }
 
-int FindEventByName (name)
-char *name;
+int FindEventByName (const char *name)
 {
 	int e;
 
@@ -138,7 +137,7 @@ char *name;
 	return (-1);
 }
 
-DoEvents()
+void DoEvents (void)
 /*
  *  Process events
  */
@@ -198,8 +197,7 @@ DoEvents()
 	}
 }
 
-EventTrigApproach (e)
-int e;
+void EventTrigApproach (int e)
 {
 	double v[3], r;
 
@@ -211,8 +209,7 @@ int e;
 	if (r <= event[e].fvalue*event[e].fvalue) EventAction (e);
 }
 
-EventTrigStopnear (e)
-int e;
+void EventTrigStopnear (int e)
 {
 	double v[3], r;
 
@@ -228,8 +225,7 @@ int e;
 	if (r <= event[e].fvalue*event[e].fvalue) EventAction (e);
 }
 
-EventTrigDepart (e)
-int e;
+void EventTrigDepart (int e)
 {
 	double v[3], r;
 
@@ -246,36 +242,31 @@ int e;
 	}
 }
 
-EventTrigDestroy (e)
-int e;
+void EventTrigDestroy (int e)
 /*
  *  Do nothing here -- destroy triggers are checked by
  *  DestroyTarget in target.c
  */
 {}
 
-EventTrigShields (e)
-int e;
+void EventTrigShields (int e)
 /*
  *  Not checked here -- checked in MissileHitTarget in missile.c
  */
 {}
 
-EventTrigScore (e)
-int e;
+void EventTrigScore (int e)
 {
 	if (player.score >= event[e].ivalue) EventAction (e);
 }
 
-EventTrigAlarm (e)
-int e;
+void EventTrigAlarm (int e)
 {
 	event[e].fvalue -= deltaT;
 	if (event[e].fvalue <= 0.0) EventAction (e);
 }
 
-EventAction (e)
-int e;
+void EventAction (int e)
 /*
  *  Event e has occurred!
  */

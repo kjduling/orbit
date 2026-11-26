@@ -33,7 +33,7 @@ double Time ()
 	return (elapsed/1000.0);
 }
 
-InitTimer()
+void InitTimer (void)
 /*
  *  Check for and initialize the performance timer
  */
@@ -45,7 +45,7 @@ InitTimer()
 	last_ticks = 0;
 }
 
-DeltaTime()
+void DeltaTime (void)
 /*
  *  Figure out how much time has elapsed since the last time we were called
  */
@@ -59,7 +59,7 @@ DeltaTime()
 	if (paused)
 	{
 		deltaT = 0.0;
-		return 0;
+		return;
 	}
 
 #ifdef WIN32
@@ -89,6 +89,6 @@ DeltaTime()
 	absT += deltaT;
 	last_ticks = ticks;
 
-	return 0;
+	return;
 }
 

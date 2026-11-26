@@ -22,7 +22,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "orbit.h"
 #include <stdarg.h>
 
-InitConsole()
+void InitConsole (void)
 /*
  *  Initialize the message console
  */
@@ -71,7 +71,7 @@ void Cprint (char *c, ...)
 	console.next++;
 }
 
-DisplayConsole()
+void DisplayConsole (void)
 /*
  *  Display the console messages
  */
@@ -95,7 +95,7 @@ DisplayConsole()
 	}
 }
 
-InitMessage()
+void InitMessage (void)
 /*
  *  Initialize the message system
  */
@@ -106,7 +106,7 @@ InitMessage()
 	message.age = MSG_MAXAGE + 1.0;
 }
 
-DrawMessage()
+void DrawMessage (void)
 /*
  *  Draw the message on the screen
  */
@@ -236,9 +236,7 @@ void DoChat (void)
 	}
 }
 
-GetText (prompt, func)
-char *prompt;
-void (*func)(void);
+void GetText (char *prompt, void (*func)(void))
 /*
  *  Start getting text from player
  */

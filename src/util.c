@@ -23,20 +23,21 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <stdlib.h>
 #include <math.h>
 
-void RotateAbout (vp, v, n, theta)
-double vp[3], v[3], n[3], theta;
+#include "orbit.h"
+
+void RotateAbout (double vp[3], const double v[3], const double n[3], double theta)
 /*
  *  Rotate the vector v about the vector n by theta radians, leaving
  *  the rotated vector in vp.
  */
 {
-	double X, Y, Z, x, y, z, sintheta, costheta, t1, t2, t3, t4, t5;
+	double xv, yv, zv, x, y, z, sintheta, costheta, t1, t2, t3, t4, t5;
 	double t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17;
 	double t18, t19, a, b, c, d, e, f, g, h, i;
 	
-	X = v[0];
-	Y = v[1];
-	Z = v[2];
+	xv = v[0];
+	yv = v[1];
+	zv = v[2];
 
 	x = n[0];
 	y = n[1];
@@ -83,87 +84,76 @@ double vp[3], v[3], n[3], theta;
 	h = t19 - t11;
 	i = t3 + t16;
 
-	vp[0] = X * a + Y * b + Z * c;
-	vp[1] = X * d + Y * e + Z * f;
-	vp[2] = X * g + Y * h + Z * i;
+	vp[0] = xv * a + yv * b + zv * c;
+	vp[1] = xv * d + yv * e + zv * f;
+	vp[2] = xv * g + yv * h + zv * i;
 }
 
-Normalize (v)
-double v[3];
+void Normalize (double v[3])
 {
-	double Mag(), vt[3];
+	double vt[3];
 	Vdiv (vt, v, Mag(v));
 	Vset (v, vt);
 }
 
-double Dotp (a, b)
-double a[3], b[3];
+double Dotp (const double a[3], const double b[3])
 {
 	return (a[0]*b[0] + a[1]*b[1] + a[2]*b[2]);
 }
 
-double Mag (a)
-double a[3];
+double Mag (const double a[3])
 {
 	return ((double) sqrt ((double)(a[0]*a[0] + a[1]*a[1] + a[2]*a[2])));
 }
 
-double Mag2 (a)
-double a[3];
+double Mag2 (const double a[3])
 {
 	return (a[0]*a[0] + a[1]*a[1] + a[2]*a[2]);
 }
 
-Vadd (a, b, c)
-double a[3], b[3], c[3];
+void Vadd (double a[3], const double b[3], const double c[3])
 {
 	a[0] = b[0] + c[0];
 	a[1] = b[1] + c[1];
 	a[2] = b[2] + c[2];
 }
 
-Vsub (a, b, c)
-double a[3], b[3], c[3];
+void Vsub (double a[3], const double b[3], const double c[3])
 {
 	a[0] = b[0] - c[0];
 	a[1] = b[1] - c[1];
 	a[2] = b[2] - c[2];
 }
 
-Crossp (c, a, b)
-double a[3], b[3], c[3];
+void Crossp (double c[3], const double a[3], const double b[3])
 {
 	c[0] = a[1]*b[2] - a[2]*b[1];
 	c[1] = a[2]*b[0] - a[0]*b[2];
 	c[2] = a[0]*b[1] - a[1]*b[0];
 }
 
-Vdiv (a, b, s)
-double a[3], b[3], s;
+void Vdiv (double a[3], const double b[3], double s)
 {
 	a[0] = b[0] / s;
 	a[1] = b[1] / s;
 	a[2] = b[2] / s;
 }
 
-Vmul (a, b, s)
-double a[3], b[3], s;
+void Vmul (double a[3], const double b[3], double s)
 {
 	a[0] = b[0] * s;
 	a[1] = b[1] * s;
 	a[2] = b[2] * s;
 }
 
-Vset (a, b)
-double a[3], b[3];
+void Vset (double a[3], const double b[3])
 {
 	a[0] = b[0];
 	a[1] = b[1];
 	a[2] = b[2];
 }
 
-double Dist2 (x1, y1, z1, x2, y2, z2)
-double x1, y1, z1, x2, y2, z2;
+double Dist2 (double x1, double y1, double z1, double x2, double y2, double z2)
 /*
  *  Squared distance between two points
  */
@@ -177,8 +167,7 @@ double x1, y1, z1, x2, y2, z2;
 	return (dx*dx + dy*dy + dz*dz);
 }
 
-double rnd (r)
-double r;
+double rnd (double r)
 /*
  *  Random double on [0..r]
  */
@@ -192,7 +181,7 @@ double r;
 	return (f);
 }
 
-OutOfMemory()
+void OutOfMemory (void)
 {
 	Log ("OutOfMemory: Out of memory!  Panicking!!");
 	FinishSound();
@@ -200,8 +189,7 @@ OutOfMemory()
 	exit (0);
 }
 
-Perp (v1, v)
-double v1[3], v[3];
+void Perp (double v1[3], const double v[3])
 /*
  *  Find a vector v1 perpendicular to non-zero vector v
  *

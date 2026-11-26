@@ -24,9 +24,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 int tm, frames, total_frames;
 
-main (argc, argv)
-int argc;
-char *argv[];
+int main (int argc, char **argv)
 {
 	/* Kick random number generator */
 	srand (time(NULL));
@@ -59,9 +57,7 @@ char *argv[];
 	glutMainLoop();
 }
 
-OpenWindow (argc, argv)
-int argc;
-char *argv[];
+void OpenWindow (int argc, char **argv)
 /*
  *  Open a window
  */
@@ -103,7 +99,7 @@ char *argv[];
 	Log ("OpenWindow: OpenGL version: %s", p);
 }
 
-CreateUniverse ()
+void CreateUniverse (void)
 /*
  *  And Then There Was Light
  */
@@ -315,8 +311,7 @@ void DrawSplash()
 	glutPostRedisplay();
 }
 
-void Reshape (w, h)
-GLsizei w, h;
+void Reshape (int w, int h)
 {
 	double ratio;
 
@@ -339,7 +334,7 @@ static float JunkColor[] = {0.7, 0.7, 0.7, 1.0};
 static double MissileColor[] = {1.0, 1.0, 0.0, 1.0};
 static float TargetColor[] = {1.0, 0.5, 0.0, 1.0};
 
-DrawWorld ()
+void DrawWorld (void)
 /*
  *  Draw the world
  */
@@ -370,9 +365,7 @@ DrawWorld ()
 	if (show_names) ShowNames();
 }
 
-Print (font, string)
-void *font;
-char *string;
+void Print (void *font, const char *string)
 {
 	int len, i;
 
@@ -383,7 +376,7 @@ char *string;
 	}
 }
 
-InitStuff()
+void InitStuff (void)
 /*
  *  Misc initilization
  *
@@ -491,8 +484,7 @@ InitStuff()
 	Cprint ("http://genesis.ne.mediaone.net/orbit");
 }
 
-double Theta (v)
-double v[3];
+double Theta (const double v[3])
 /*
  *  Compute angle vector v points to
  */
@@ -527,8 +519,7 @@ Mouse()
 }
 #endif
 
-Gravity (deltav, pos)
-double deltav[3], pos[3];
+void Gravity (double deltav[3], const double pos[3])
 /*
  *  Compute change in velocity due to planet's gravity
  */
@@ -561,7 +552,7 @@ double deltav[3], pos[3];
 	}
 }
 
-Junk()
+void Junk (void)
 /*
  *  Draw space junk to give visual cues of motion
  */
@@ -590,8 +581,7 @@ Junk()
 	glEnable (GL_LIGHTING);
 }
 
-PieceOfJunk (x, y, z)
-double x, y, z;
+void PieceOfJunk (double x, double y, double z)
 /*
  *  Draw a single piece of space junk
  */
@@ -620,7 +610,7 @@ double x, y, z;
 	glPopMatrix();
 }
 
-ShowNames()
+void ShowNames (void)
 /*
  *  Show the names of things
  */
@@ -633,8 +623,7 @@ ShowNames()
 	glEnable (GL_DEPTH_TEST);
 }
 
-LookAt (view, up)
-double view[3], up[3];
+void LookAt (const double view[3], const double up[3])
 /*
  *  Set up a transformation so a model will be drawn pointing the
  *  right direction (view) and upright (up)

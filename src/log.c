@@ -28,7 +28,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 FILE *logfd;
 
-InitLog()
+void InitLog (void)
 /*
  *  Open the log file
  */
@@ -41,7 +41,7 @@ InitLog()
 	return;
 }
 
-CloseLog()
+void CloseLog (void)
 /*
  *  Close up the log file
  */
@@ -51,7 +51,7 @@ CloseLog()
 	return;
 }
 
-void Log (char *fmt, ...)
+void Log (const char *fmt, ...)
 /*
  *  Write a log message
  */
@@ -72,9 +72,7 @@ void Log (char *fmt, ...)
 	va_end (ap);
 }
 
-LogWrite (buf, n)
-char *buf;
-int n;
+void LogWrite (const char *buf, int n)
 /*
  *  Write raw data to logfile
  */

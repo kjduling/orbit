@@ -30,7 +30,7 @@ static float front_shininess[] =   {50.0};
 static float front_specular[]  =   { 1.0, 1.0, 1.0, 1.0 }; 
 /* static float front_specular[]  =   { 0.0, 0.7, 0.0, 1.0 }; */
 
-Lights()
+void Lights (void)
 {
 	int l;
 	double v[3];
@@ -84,7 +84,7 @@ Lights()
 /*	glShadeModel (GL_FLAT);		*/
 }
 
-InitLights()
+void InitLights (void)
 /*
  *  Set up non-permanent light sources
  */
@@ -129,8 +129,7 @@ int FindLight()
 	return (oldest);
 }
 
-DestroyLight (l)
-int l;
+void DestroyLight (int l)
 /*
  *  Destroy specified light
  */

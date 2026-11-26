@@ -25,7 +25,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Routines to implement waypoints
  */
 
-InitWaypoints()
+void InitWaypoints (void)
 /*
  *  Reset waypoints
  */
@@ -43,8 +43,7 @@ InitWaypoints()
 	}
 }
 
-AddWaypoint (v)
-double v[3];
+void AddWaypoint (const double v[3])
 /*
  *  Define a new waypoint
  */
@@ -59,7 +58,7 @@ double v[3];
 	nwaypoints++;
 }
 
-NextWaypoint()
+void NextWaypoint (void)
 /*
  *  Advance to next waypoint
  */
@@ -81,7 +80,7 @@ NextWaypoint()
 	}
 }
 
-PrevWaypoint()
+void PrevWaypoint (void)
 /*
  *  Back to previous waypoint
  */

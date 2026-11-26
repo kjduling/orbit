@@ -104,7 +104,29 @@ struct Tag top_tags [] =
 	{"OBJECT"  , DoObject  },
 };
 
-InitTextures()
+
+int Search (struct Tag *tags, char *s)
+{
+	int i;
+
+	SkipSpaces (&s);
+
+	for (i=0; tags[i].token != NULL; i++)
+	{
+		if (!strncasecmp (tags[i].token, s, strlen (tags[i].token)))
+		{
+			s += strlen (tags[i].token);
+			SkipSpaces (&s);
+			return (*(tags[i].func))(s);
+		}
+	}
+
+	Log ("Search: Unrecognised token '%s'", s);
+	exit (1);
+	return 0;
+}
+
+void InitTextures (void)
 {
 	int t;
 
@@ -117,8 +139,7 @@ InitTextures()
 	ntex = 0;
 }
 
-LoadAC3D (name)
-char *name;
+int LoadAC3D (const char *name)
 {
 	char buffer[1024], *s, fn[128];
 	int firsttime, m;
@@ -192,7 +213,7 @@ char *name;
 		}
 		else
 		{
-			Search (top_tags, s);
+			Search(top_tags, s);
 		}
 	}
 
@@ -209,7 +230,7 @@ char *name;
 	return m;
 }
 
-ScanForTextures()
+void ScanForTextures (void)
 /*
  *  Look through the AC3D file for all "texture" lines
  */
@@ -230,8 +251,7 @@ ScanForTextures()
 	fseek (acfd, 0, SEEK_SET);
 }
 
-LoadTexture (s)
-char *s;
+int LoadTexture (char *s)
 /*
  *  Load a texture file
  */
@@ -356,26 +376,6 @@ void RemoveQuotes (char *s)
 	free (t);
 }
 
-int Search (struct Tag *tags, char *s)
-{
-	int i;
-
-	SkipSpaces (&s);
-
-	for (i=0; tags[i].token != NULL; i++)
-	{
-		if (!strncasecmp (tags[i].token, s, strlen (tags[i].token)))
-		{
-			s += strlen (tags[i].token);
-			SkipSpaces (&s);
-			return (*(tags[i].func))(s);
-		}
-	}
-
-	Log ("Search: Unrecognised token '%s'", s);
-	exit (1);
-	return 0;
-}
 
 struct Tag object_tags[] =
 {
@@ -647,7 +647,7 @@ int DoRot (char *s)
 		Log ("DoRot: Illegal rot record: %s", s);
 	}
 
-	glMultMatrixf (mat);
+	glMultMatrixf (&mat[0][0]);
 
 	return PARSE_CONT ;
 }
@@ -870,9 +870,7 @@ int DoKids (char *s)
 	return PARSE_POP;
 }
 
-MaintainNormal (i, n)
-int i;
-float n[3];
+void MaintainNormal (int i, float n[3])
 /*
  *  Maintain a vertex normal
  */

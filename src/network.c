@@ -41,7 +41,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 int endian;	/* Endian for transmitting network values */
 
-InitNetwork()
+void InitNetwork (void)
 /*
  *  Initialize network data structures
  */
@@ -107,7 +107,7 @@ int CloseNetwork()
 #endif
 }
 
-int BecomeServer()
+void BecomeServer (void)
 /*
  *  Become an ORBIT server
  */
@@ -121,10 +121,10 @@ int BecomeServer()
 	Log ("BecomeServer: Becoming ORBIT server...");
 
 	/* Determine how to send floats */
-	if (!FindEndian()) return 0;
+	if (!FindEndian()) return;
 
 	/* Open Winsock */
-	if (!OpenNetwork()) return 0;
+	if (!OpenNetwork()) return;
 
 	/* Set address and port to listen on */
 	memset ((char *) &address, 0, sizeof(address));
@@ -140,7 +140,7 @@ int BecomeServer()
 	{
 		Log ("BecomeServer: socket returned %d", listening_socket);
 		CloseNetwork();
-		return 0;
+		return;
 	}
 
 	/* Remember listening socket so we can close it later */
@@ -161,7 +161,7 @@ int BecomeServer()
 		closesocket (listening_socket);
 #endif
 		CloseNetwork();
-		return 0;
+		return;
 	}
 
 	/* Set number of connections to queue */
@@ -207,11 +207,10 @@ int BecomeServer()
 	strcpy (target[t].name, player.name);
 	target[t].hidden = target[t].invisible = 1;
 
-	return 1;
+	return;
 }
 
-int BecomeClient (s)
-char *s;
+int BecomeClient (const char *s)
 /*
  *  Try to become ORBIT client
  */
@@ -238,7 +237,7 @@ char *s;
 	sscanf (s, "%s %d", ip, &port);
 
 	/* Init Winsock */
-	if (!OpenNetwork()) return 0;
+	if (!OpenNetwork()) return (-1);
 
 	/* Set up address, port of server */
 	address.sin_family = AF_INET;
@@ -327,7 +326,7 @@ char *s;
 	return 1;
 }
 
-DoNetwork()
+void DoNetwork (void)
 /*
  *  Process network activity
  */
@@ -373,10 +372,7 @@ void SendASCIIPacket (SOCKET socket, char *fmt, ...)
 	xmit_bytes += len;
 }
 
-XmitBinaryPacket (socket, buf, len)
-SOCKET socket;
-char *buf;
-int len;
+void XmitBinaryPacket (SOCKET socket, const char *buf, int len)
 {
 	char pkt[512];
 	int i;
@@ -401,7 +397,7 @@ int len;
 	send (socket, pkt, len+2, 0);
 }
 
-ShutdownClient()
+void ShutdownClient (void)
 /*
  *  Undo being a client
  */
@@ -431,7 +427,7 @@ ShutdownClient()
 	InitTargets();
 }
 
-ShutdownServer()
+void ShutdownServer (void)
 /*
  *  Stop being a server
  */
@@ -472,7 +468,7 @@ ShutdownServer()
 	InitNetwork();
 }
 
-ShutdownNetwork()
+void ShutdownNetwork (void)
 /*
  *  Shut down all network connections and services
  */
@@ -483,8 +479,7 @@ ShutdownNetwork()
 	if (am_client) ShutdownClient();
 }
 
-DropClient (c)
-int c;
+void DropClient (int c)
 /*
  *  Hang up on client c
  */
@@ -515,7 +510,7 @@ int c;
 	DestroyTarget (client[c].target);
 }
 
-QueuePositionReport()
+void QueuePositionReport (void)
 /*
  *  Force our position to be sent
  */
@@ -554,8 +549,7 @@ int InitClientTarget()
 	return t;
 }
 
-NetHitTarget (t, m)
-int t, m;
+void NetHitTarget (int t, int m)
 /*
  *  Target t was hit by missile m
  */
@@ -578,8 +572,7 @@ int t, m;
 	}
 }
 
-NetDestroyTarget (t, m)
-int t, m;
+void NetDestroyTarget (int t, int m)
 /*
  *  Target t was destroyed by missile m
  */
@@ -598,8 +591,7 @@ int t, m;
 	NetDestroyClient (cvictim, ckiller);
 }
 
-NetDestroyClient (cv, ck)
-int cv, ck;
+void NetDestroyClient (int cv, int ck)
 /*
  *  Client cv was killed by client ck
  */
@@ -629,8 +621,7 @@ int cv, ck;
 	CheckLock();
 }
 
-NetTargetCratered (t, p)
-int t, p;
+void NetTargetCratered (int t, int p)
 /*
  *  Target t cratered on planet p
  */
@@ -661,8 +652,7 @@ int t, p;
 	CheckLock();
 }	
 
-FindClientByTarget (t)
-int t;
+int FindClientByTarget (int t)
 /*
  *  Figure out what client belongs to this target
  */
@@ -682,8 +672,7 @@ int t;
 	return server.client;
 }
 
-NetClientFires (clnt, wep)
-int clnt, wep;
+void NetClientFires (int clnt, int wep)
 /*
  *  Client clnt has fired weapon wep
  */
@@ -716,7 +705,7 @@ int clnt, wep;
 	}
 }
 
-NetPlayerDies()
+void NetPlayerDies (void)
 /*
  *  We died in a network game
  */
@@ -745,8 +734,7 @@ NetPlayerDies()
 	Mprint ("*** You have died ***");
 }
 
-int RespawnOkay (v)
-double v[3];
+int RespawnOkay (const double v[3])
 /*
  *  Check if respawn location is okay
  */
@@ -771,7 +759,7 @@ double v[3];
 	return 1;
 }
 
-FindEndian()
+int FindEndian (void)
 /*
  *  Try to figure out the endianness of this machine, especially with
  *  regard to floats.  Kinda kludgy but it's been working great.
@@ -824,9 +812,7 @@ FindEndian()
 	return 0;
 }
 
-EncFloat (d, c)
-double d;
-unsigned char *c;
+void EncFloat (double d, char *c)
 /*
  *  Encode a double
  */
@@ -857,8 +843,7 @@ unsigned char *c;
 	}
 }
 
-double DecFloat (c)
-unsigned char *c;
+double DecFloat (unsigned char *c)
 /*
  *  Decode a float
  */
@@ -888,7 +873,7 @@ unsigned char *c;
 	return (double) u.f;
 }
 
-EncVector (double v[3], char *c)
+void EncVector (double v[3], char *c)
 /*
  *  Encode a whole vector
  */
@@ -898,7 +883,7 @@ EncVector (double v[3], char *c)
 	EncFloat (v[2], &c[8]);
 }
 
-EncUnitVector (double v[3], char *c)
+void EncUnitVector (double v[3], char *c)
 /*
  *  Encode vector of unit floats
  */
@@ -908,9 +893,7 @@ EncUnitVector (double v[3], char *c)
 	c[2] = EncUnitFloat (v[2]);
 }
 
-DecVector (v, c)
-double v[3];
-unsigned char *c;
+void DecVector (double v[3], unsigned char *c)
 /*
  *  Decode a whole vector
  */
@@ -920,8 +903,7 @@ unsigned char *c;
 	v[2] = DecFloat (&c[8]);
 }
 
-int EncUnitFloat (d)
-double d;
+char EncUnitFloat (double d)
 /*
  *  Convert double on [-1,1] to integer on [0,255]
  */
@@ -936,8 +918,7 @@ double d;
 	return i;
 }
 
-double DecUnitFloat (c)
-unsigned char c;
+double DecUnitFloat (char c)
 /*
  *  Convert integer on [0,255] to double on [-1,1]
  */
@@ -951,9 +932,7 @@ unsigned char c;
 	return d;
 }
 
-DecUnitVector (v, c)
-double v[3];
-unsigned char *c;
+void DecUnitVector (double v[3], const char *c)
 {
 	v[0] = DecUnitFloat (c[0]);
 	v[1] = DecUnitFloat (c[1]);

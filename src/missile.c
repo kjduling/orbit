@@ -21,7 +21,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "orbit.h"
 
-InitMissiles()
+void InitMissiles (void)
 /*
  *  Set up missile structures
  */
@@ -67,9 +67,7 @@ int FindMissile()
 	return (oldest);
 }
 
-FireMissile (pos, vel, dir, friendly, wep, owner)
-double pos[3], vel[3], dir[3];
-int friendly, wep, owner;
+void FireMissile (const double pos[3], const double vel[3], const double dir[3], int friendly, int wep, int owner)
 /*
  *  Fire missile at the given location and velocity, in
  *  the specified direction
@@ -103,7 +101,7 @@ int friendly, wep, owner;
 	if (sound) PlayAudio (SOUND_FIRE);
 }
 
-MoveMissiles()
+void MoveMissiles (void)
 /*
  *  Move all the missiles
  */
@@ -175,8 +173,7 @@ MoveMissiles()
 	}
 }
 
-DestroyMissile (m)
-int m;
+void DestroyMissile (int m)
 /*
  *  Missile has expired 
  */
@@ -184,7 +181,7 @@ int m;
 	msl[m].age = 0.0;
 }
 
-DrawMissiles ()
+void DrawMissiles (void)
 /*
  *  Draw all the missiles
  */
@@ -197,8 +194,7 @@ DrawMissiles ()
 	}
 }
 
-DrawMissile (m)
-int m;
+void DrawMissile (int m)
 /*
  *  Draw this missile
  */
@@ -230,8 +226,7 @@ int m;
 	glPopMatrix();
 }
 
-DrawMissile0 (m)
-int m;
+void DrawMissile0 (int m)
 {
 	double r, s, v[3];
 
@@ -255,8 +250,7 @@ int m;
 	glEnd();
 }
 
-DrawMissile1 (m)
-int m;
+void DrawMissile1 (int m)
 {
 	double r, s, v[3];
 
@@ -280,8 +274,7 @@ int m;
 	glEnd();
 }
 
-DrawMissile2 (m)
-int m;
+void DrawMissile2 (int m)
 {
 	double v1[3], v2[3], v3[3], v4[4], vel[3], v[3];
 
@@ -324,8 +317,7 @@ int m;
 	glEnd();
 }
 
-DrawMissile3 (m)
-int m;
+void DrawMissile3 (int m)
 {
 	double r, s, v[3];
 
@@ -343,8 +335,7 @@ int m;
 	glutSolidTetrahedron ();
 }
 
-DrawMissile4 (m)
-int m;
+void DrawMissile4 (int m)
 {
 	int i;
 	double v[3], u[3];
@@ -365,8 +356,7 @@ int m;
 	glEnd();
 }
 
-MissileHitPlayer (m)
-int m;
+int MissileHitPlayer (int m)
 /*
  *  Missile m hit player.  Ouch!
  */
@@ -401,8 +391,7 @@ int m;
 	if (player.shields < 0.0) player.shields = 100.0;
 }
 
-MissileHitTarget (m, t)
-int m, t;
+int MissileHitTarget (int m, int t)
 /*
  *  Missile m hit target t.  Go get 'em!
  */

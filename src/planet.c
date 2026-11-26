@@ -25,7 +25,7 @@ static float MaterialColor[] = {1.0, 1.0, 1.0, 1.0};
 static float specular[] = {0.0, 0.0, 0.0, 1.0};
 static float emission[] = {0.0, 0.0, 0.0, 1.0};
 
-DrawPlanets()
+void DrawPlanets (void)
 /*
  *  Draw all the planets
  */
@@ -41,8 +41,7 @@ DrawPlanets()
 	}
 }
 
-DrawPlanet (p)
-int p;
+void DrawPlanet (int p)
 /*
  *  Draw the pretty planet
  */
@@ -146,7 +145,7 @@ int p;
 	glPopMatrix();
 }
 
-MakePlanetLists()
+void MakePlanetLists (void)
 /*
  *  Define planet display lists
  */
@@ -170,8 +169,7 @@ MakePlanetLists()
 	MakeOrbitLists();
 }
 
-MakePlanetList (p)
-int p;
+void MakePlanetList (int p)
 /*
  *  Make planet lists for planet p
  */
@@ -203,7 +201,7 @@ int p;
 	glEndList();
 }
 
-MakeSunList()
+void MakeSunList (void)
 /*
  *  Make Sol's display list
  */
@@ -245,8 +243,7 @@ MakeSunList()
 	glEndList();
 }
 
-ReadPlanetTexture (p)
-int p;
+void ReadPlanetTexture (int p)
 /*
  *  Read in the planet's texture
  */
@@ -328,7 +325,7 @@ int p;
 	fclose (fd);
 }
 
-InitPlanets()
+void InitPlanets (void)
 /*
  *  All sorts of planet initialization
  */
@@ -349,7 +346,7 @@ InitPlanets()
 	ResetPlanets();
 }
 
-ResetPlanets()
+void ResetPlanets (void)
 /*
  *  Set planets back to the way they should be at start
  */
@@ -730,7 +727,7 @@ ResetPlanets()
 	MakePlanetLists();
 }
 
-RandomPlanets()
+void RandomPlanets (void)
 /*
  *  Randomly set solar angle for each planet
  */
@@ -745,7 +742,7 @@ RandomPlanets()
 	}
 }
 
-PositionPlanets()
+void PositionPlanets (void)
 /*
  *  Turn planet angles into Cartesian coordinates
  */
@@ -778,8 +775,7 @@ PositionPlanets()
 	}
 }
 
-int InsidePlanet (v)
-double v[3];
+int InsidePlanet (const double pos[3])
 /*
  *  Check if v is inside a planet.  If yes, return planet
  *  index, else -1
@@ -792,7 +788,7 @@ double v[3];
 	{
 		if (!planet[p].hidden)
 		{
-			Vsub (v1, v, planet[p].pos);
+			Vsub (v1, pos, planet[p].pos);
 			r2 = Mag2 (v1);
 
 			/* Inside? */
@@ -808,7 +804,7 @@ double v[3];
 	return (-1);
 }
 
-ShowPlanetNames()
+void ShowPlanetNames (void)
 {
 	int p;
 	unsigned char v;
@@ -863,9 +859,7 @@ ShowPlanetNames()
 	}
 }
 
-Sphere (r, slices, sectors)
-double r;
-int slices, sectors;
+void Sphere (double r, int slices, int sectors)
 {
 	GLUquadricObj *obj;
 
@@ -877,8 +871,7 @@ int slices, sectors;
 	gluSphere (obj, (float)r, sectors, slices);
 }
 
-int FindPlanetByName (c)
-char *c;
+int FindPlanetByName (const char *c)
 /*
  *  Find planet given name, else -1
  */
@@ -893,7 +886,7 @@ char *c;
 	return (-1);
 }
 
-MakeOrbitLists()
+void MakeOrbitLists (void)
 /*
  *  Construct display lists for orbits
  */
@@ -939,7 +932,7 @@ MakeOrbitLists()
 	}
 }
 
-DrawOrbits()
+void DrawOrbits (void)
 /*
  *  Draw orbital paths
  */
@@ -979,7 +972,7 @@ DrawOrbits()
 	glPopMatrix();
 }
 
-MovePlanets()
+void MovePlanets (void)
 /*
  *  Move planets in their orbits
  */

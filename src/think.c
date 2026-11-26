@@ -33,8 +33,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define THINK_CUTOFFC (500.0 / KM_TO_UNITS1)
 #define THINK_CUTOFFC2 (THINK_CUTOFFC * THINK_CUTOFFC)
 
-ThinkTarget (t)
-int t;
+void ThinkTarget (int t)
 /*
  *  Give this target a chance to think about what it wants to do
  */
@@ -81,8 +80,7 @@ int t;
 	}
 }
 
-ThinkSit1 (t)
-int t;
+void ThinkSit1 (int t)
 /*
  *  Don't move, just turn toward player and shoot
  */
@@ -90,8 +88,7 @@ int t;
 	TurnToward (t, player.pos);
 }
 
-ThinkSit2 (t)
-int t;
+void ThinkSit2 (int t)
 /*
  *  Don't move, just turn toward player and shoot
  */
@@ -109,8 +106,7 @@ int t;
 	TurnToward (t, v);
 }
 
-ThinkSit3 (t)
-int t;
+void ThinkSit3 (int t)
 /*
  *  Don't move, just turn toward nearest enemy and shoot poorly
  */
@@ -121,8 +117,7 @@ int t;
 	TurnToward (t, pos);
 }
 
-ThinkSit4 (t)
-int t;
+void ThinkSit4 (int t)
 /*
  *  Don't move, just turn toward nearest enemy and shoot well
  */
@@ -140,8 +135,7 @@ int t;
 	TurnToward (t, v);
 }
 
-ThinkHunt1 (t)
-int t;
+void ThinkHunt1 (int t)
 /*
  *  Move toward player and shoot
  */
@@ -149,8 +143,7 @@ int t;
 	MoveToward (t, player.pos);
 }
 
-ThinkHunt2 (t)
-int t;
+void ThinkHunt2 (int t)
 /*
  *  Move toward aiming point and shoot
  */
@@ -168,8 +161,7 @@ int t;
 	MoveToward (t, v);
 }
 
-ThinkHunt3 (t)
-int t;
+void ThinkHunt3 (int t)
 /*
  *  Move toward closest enemy and shoot poorly
  */
@@ -180,8 +172,7 @@ int t;
 	MoveToward (t, pos);
 }
 
-ThinkHunt4 (t)
-int t;
+void ThinkHunt4 (int t)
 /*
  *  Move toward closest enemy and shoot well
  */
@@ -199,9 +190,7 @@ int t;
 	MoveToward (t, v);
 }
 
-TurnToward (t, pos)
-int t;
-double pos[3];
+void TurnToward (int t, const double pos[3])
 {
 /*
  *  Turn target t toward position v
@@ -263,9 +252,7 @@ double pos[3];
 	}
 }
 
-MoveToward (t, pos)
-int t;
-double pos[3];
+void MoveToward (int t, const double pos[3])
 {
 /*
  *  Turn target t toward position v
@@ -347,9 +334,7 @@ double pos[3];
 	}
 }
 
-int FindEnemy (targ, pos, vel)
-int targ;
-double pos[3], vel[3];
+int FindEnemy (int targ, const double pos[3], const double vel[3])
 /*
  *  Find closest enemy to target targ, return position and speed
  */

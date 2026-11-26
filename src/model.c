@@ -26,7 +26,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Models are stored as "triangle" files in the "models" directory.
  */
 
-InitModels()
+void InitModels (void)
 /*
  *  Set up models structures
  */
@@ -41,7 +41,7 @@ InitModels()
 	}
 }
 
-ResetModels()
+void ResetModels (void)
 /*
  *  Get rid of all models
  */
@@ -97,8 +97,7 @@ int length;
 int stripped;
 int lasthex;
 
-int LoadModel (name)
-char *name;
+int LoadModel (const char *name)
 /*
  *  Load a triangle file, make display list, return list ID
  */
@@ -207,7 +206,7 @@ char *name;
 	return (m);
 }
 
-MakeStrips()
+void MakeStrips (void)
 /*
  *  Since the triangle model consists of sparse triangles and we
  *  want to use triangle strips for performance, this routine slices
@@ -332,8 +331,7 @@ int FindTriangle()
 	return (-1);
 }
 
-int FindAdjacent (t)
-int t;
+int FindAdjacent (int t)
 {
 	int a, i;
 
@@ -368,8 +366,7 @@ int t;
 	return (-1);
 }
 
-flop (t)
-int t;
+void flop (int t)
 {
 	int v;
 
@@ -379,14 +376,12 @@ int t;
 	tri[t].v3 = v;
 }
 
-int Veq (v1, v2)
-int v1, v2;
+int Veq (int v1, int v2)
 {
 	return (v1 == v2);
 }
 
-int AddVertex (v)
-double v[3];
+int AddVertex (const double v[3])
 {
 	int i;
 
@@ -403,14 +398,12 @@ double v[3];
 	return (nverts-1);
 }
 
-Vertex (v)
-int v;
+void Vertex (int v)
 {
 	glVertex3d (vert[v].v[0], vert[v].v[1], vert[v].v[2]);
 }
 
-Normal (t)
-int t;
+void Normal (int t)
 {
 	float color[3];
 
@@ -426,8 +419,7 @@ int t;
 	glNormal3dv (tri[t].norm);
 }
 
-ModelBounds (m)
-int m;
+void ModelBounds (int m)
 /*
  *  Construct bounding box of model m
  */
@@ -464,7 +456,7 @@ int m;
 	model[m].radius2 = model[m].radius * model[m].radius;
 }
 
-ScaleModel (m)
+void ScaleModel (int m)
 /*
  *  Make models a uniform size
  */

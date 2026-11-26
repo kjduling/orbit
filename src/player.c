@@ -21,7 +21,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "orbit.h"
 
-InitPlayer()
+void InitPlayer (void)
 /*
  *  Set up initial player position, etc.
  */
@@ -292,7 +292,7 @@ void MovePlayer()
 	}
 }
 
-UpdatePlayer()
+void UpdatePlayer (void)
 /*
  *  Update all sorts of stuff for the player
  */
@@ -319,7 +319,7 @@ UpdatePlayer()
 	}
 }
 
-PlayerFires()
+void PlayerFires (void)
 /*
  *  Player maybe fires a missile
  */
@@ -379,7 +379,7 @@ void DoName (void)
 	strcpy (player.name, text.buf);
 }
 
-ViewLock()
+int ViewLock (void)
 /*
  *  Aim player toward locked object
  */
@@ -389,7 +389,7 @@ ViewLock()
 	v[0] = 1.0; v[1] = 0.0; v[2] = 0.0;
 
 	/* Not if we're not locked */
-	if (lock.target == (-1)) return;
+	if (lock.target == (-1)) return (-1);
 
 	/* Figure out what we're locked on */
 	if (lock.type == LOCK_ENEMY)
@@ -408,7 +408,7 @@ ViewLock()
 	{
 		/* Can't happen */
 		Log ("ViewLock: Invalid lock.type");
-		return;
+		return 0;
 	}
 
 	/* Set view vector */

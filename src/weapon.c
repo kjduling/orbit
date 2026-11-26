@@ -25,7 +25,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Stuff for weapons
  */
 
-InitWeapons()
+void InitWeapons (void)
 /*
  *  Set them up
  */
@@ -90,7 +90,7 @@ InitWeapons()
 	WeaponRanges();
 }
 
-WeaponRanges()
+void WeaponRanges (void)
 /*
  *  Compute weapon range for all weapons
  */

@@ -35,8 +35,7 @@ int TAflag;
 #define TRIGGER 0
 #define ACTION 1
 
-ReadMission (msn)
-char *msn;
+void ReadMission (const char *msn)
 /*
  *  Read a mission file
  */
@@ -148,7 +147,7 @@ int GetToken()
 	return (GetToken());		
 }
 
-RotateTokens()
+void RotateTokens (void)
 {
 	int i;
 
@@ -156,7 +155,7 @@ RotateTokens()
 	strcpy (tokens[0], token);
 }
 
-ShowTokens()
+void ShowTokens (void)
 {
 	Log ("Recent tokens: %s %s %s %s %s %s %s %s %s %s",
 		tokens[9], tokens[8], tokens[7], tokens[6], tokens[5],
@@ -204,7 +203,7 @@ int GetRequiredToken()
 	}
 }
 
-Cursor()
+void Cursor (void)
 {
 	int xyzflag, relflag;
 	double x;
@@ -261,7 +260,7 @@ Cursor()
 	}
 }
 
-CursorPlanet()
+int CursorPlanet (void)
 {
 	int p;
 
@@ -278,7 +277,7 @@ CursorPlanet()
 	return 0;
 }
 
-CursorObject()
+int CursorObject (void)
 {
 	int t;
 
@@ -298,7 +297,7 @@ CursorObject()
 	return 0;
 }
 
-Player()
+void Player (void)
 {
 	GetBrace();
 
@@ -324,7 +323,7 @@ Player()
 	}
 }
 
-Waypoint()
+void Waypoint (void)
 {
 	GetBrace();
 
@@ -341,7 +340,7 @@ Waypoint()
 	}
 }
 
-Briefing()
+void Briefing (void)
 {
 	mission.briefing[0] = 0;
 
@@ -360,14 +359,14 @@ Briefing()
 	}
 }
 
-UnrecognizedToken()
+void UnrecognizedToken (void)
 {
 	Log ("UnrecognizedToken: Skipping unrecognized token \"%s\" in %s",
 		token, mission.fn);
 	ShowTokens();
 }
 
-Object()
+void Object (void)
 {
 	int t;
 
@@ -421,21 +420,20 @@ Object()
 		if (!strcasecmp (token, "model")) ObjModel (t);
 		else if (!strcasecmp (token, "score")) ObjScore (t);
 		else if (!strcasecmp (token, "strategy")) ObjStrategy (t);
-		else if (!strcasecmp (token, "name")) ObjName (t);
-		else if (!strcasecmp (token, "hidden")) ObjHidden (t);
-		else if (!strcasecmp (token, "weapon")) ObjWeapon (t);
-		else if (!strcasecmp (token, "friendly")) ObjFriendly (t);
+		else if (!strcasecmp (token, "name")) ObjName (t, token);
+		else if (!strcasecmp (token, "hidden")) ObjHidden (t, atoi(token));
+		else if (!strcasecmp (token, "weapon")) ObjWeapon (t, atoi(token));
+		else if (!strcasecmp (token, "friendly")) ObjFriendly (t, atoi(token));
 		else if (!strcasecmp (token, "maxshields")) ObjMaxshields (t);
 		else if (!strcasecmp (token, "shieldregen")) ObjShieldregen (t);
 		else if (!strcasecmp (token, "turnrate")) ObjTurnrate (t);
 		else if (!strcasecmp (token, "speed")) ObjSpeed (t);
-		else if (!strcasecmp (token, "invisible")) ObjInvisible (t);
+		else if (!strcasecmp (token, "invisible")) ObjInvisible (t, atoi(token));
 		else UnrecognizedToken ();
 	}
 }
 
-ObjMaxshields (t)
-int t;
+double ObjMaxshields (int t)
 {
 	GetRequiredToken();
 	target[t].maxshields = atof (token);
@@ -445,8 +443,7 @@ int t;
 		Log ("ObjMaxshields: Object %d shields set to %lf", t, target[t].shields);
 }
 
-ObjShieldregen (t)
-int t;
+double ObjShieldregen (int t)
 {
 	GetRequiredToken();
 	target[t].shieldregen = atof (token);
@@ -455,8 +452,7 @@ int t;
 		Log ("ObjShieldregen: Object %d regen set to %lf", t, target[t].shieldregen);
 }
 
-ObjTurnrate (t)
-int t;
+double ObjTurnrate (int t)
 {
 	GetRequiredToken();
 	target[t].turnrate = atof (token);
@@ -465,8 +461,7 @@ int t;
 		Log ("ObjTurnrate: Object %d turnrate set to %lf", t, target[t].turnrate);
 }
 
-ObjSpeed (t)
-int t;
+double ObjSpeed (int t)
 {
 	GetRequiredToken();
 	target[t].maxvel = atof (token);
@@ -475,8 +470,7 @@ int t;
 		Log ("ObjSpeed: Object %d speed set to %lf", t, target[t].maxvel);
 }
 
-ObjModel (t)
-int t;
+int ObjModel (int t)
 {
 	int m;
 
@@ -497,8 +491,7 @@ int t;
 		Log ("ObjModel: Object %d model set to %s", t, model[m].name);
 }
 
-ObjScore (t)
-int t;
+int ObjScore (int t)
 {
 	GetRequiredToken();
 
@@ -508,7 +501,7 @@ int t;
 					t, target[t].score);
 }
 
-ObjName (t)
+void ObjName (int t, char *name)
 {
 	GetRequiredToken();
 
@@ -518,8 +511,7 @@ ObjName (t)
 					t, target[t].name);
 }
 
-ObjStrategy (t)
-int t;
+int ObjStrategy (int t)
 {
 	GetRequiredToken();
 
@@ -568,8 +560,7 @@ int t;
 	}
 }
 
-ObjHidden (t)
-int t;
+void ObjHidden (int t, int h)
 {
 	target[t].hidden = 1;
 
@@ -577,8 +568,7 @@ int t;
 		Log ("ObjHidden: Object %d is hidden", t);
 }
 
-ObjInvisible (t)
-int t;
+void ObjInvisible (int t, int i)
 {
 	target[t].invisible = 1;
 
@@ -586,8 +576,7 @@ int t;
 		Log ("ObjInvisible: Object %d is invisible", t);
 }
 
-ObjFriendly (t)
-int t;
+void ObjFriendly (int t, int f)
 {
 	target[t].friendly = 1;
 
@@ -595,8 +584,7 @@ int t;
 		Log ("ObjFriendly: Object %d is friendly", t);
 }
 
-ObjWeapon (t)
-int t;
+void ObjWeapon (int t, int w)
 {
 	GetRequiredToken();
 	target[t].weapon = atoi (token);
@@ -608,7 +596,7 @@ int t;
 		Log ("ObjWeapon: Object %d weapon set to %d", t, target[t].weapon);
 }
 
-Event()
+void Event (void)
 {
 	int e, a;
 
@@ -668,7 +656,7 @@ Event()
 		}
 
 		if (!strcasecmp (token, "trigger")) EvTrigger (e);
-		else if (!strcasecmp (token, "name")) EvName (e);
+		else if (!strcasecmp (token, "name")) EvName (e, token);
 		else if (!strcasecmp (token, "action")) EvAction (e);
 		else if (!strcasecmp (token, "value")) EvValue (e);
 		else if (!strcasecmp (token, "enabled")) event[e].enabled = 1;
@@ -677,8 +665,7 @@ Event()
 	}
 }
 
-EvName (e)
-int e;
+void EvName (int e, char *name)
 {
 	GetRequiredToken();
 	strcpy (event[e].name, token);
@@ -687,8 +674,7 @@ int e;
 		Log ("EvName: Event %d named %s", e, token);
 }
 
-EvTrigger (e)
-int e;
+int EvTrigger (int e)
 {
 	GetRequiredToken();
 
@@ -708,8 +694,7 @@ int e;
 	else UnrecognizedToken();
 }
 
-EvAction (e)
-int e;
+int EvAction (int e)
 {
 	/* Bump action index */
 	iact++;
@@ -748,8 +733,7 @@ int e;
 	else UnrecognizedToken();
 }
 
-EvValue (e)
-int e;
+double EvValue (int e)
 {
 	char buf[4096];
 
@@ -809,7 +793,7 @@ int e;
 	}
 }
 
-Weapon()
+void Weapon (void)
 /*
  *  Handle weapon token
  */
@@ -839,7 +823,7 @@ Weapon()
 	}
 }
 
-WeaponIndex()
+void WeaponIndex (void)
 {
 	int w;
 
@@ -855,7 +839,7 @@ WeaponIndex()
 	}
 }
 
-WeaponName()
+void WeaponName (void)
 {
 	GetToken();
 
@@ -866,7 +850,7 @@ WeaponName()
 		Log ("WeaponName: Weapon %d named %s", weapon_index, token);
 }
 
-WeaponSpeed()
+void WeaponSpeed (void)
 {
 	GetToken();
 
@@ -877,7 +861,7 @@ WeaponSpeed()
 		Log ("WeaponSpeed: Weapon %d speed is %lf", weapon_index, weapon[weapon_index].speed);
 }
 
-WeaponYield()
+void WeaponYield (void)
 {
 	GetToken();
 
@@ -888,7 +872,7 @@ WeaponYield()
 		Log ("WeaponYield: Weapon %d yield is %lf", weapon_index, weapon[weapon_index].yield);
 }
 
-WeaponIdle()
+void WeaponIdle (void)
 {
 	GetToken();
 
@@ -899,7 +883,7 @@ WeaponIdle()
 		Log ("WeaponIdle: Weapon %d idle is %lf", weapon_index, weapon[weapon_index].idle);
 }
 
-WeaponExpire()
+void WeaponExpire (void)
 {
 	GetToken();
 
@@ -910,7 +894,7 @@ WeaponExpire()
 		Log ("WeaponExpire: Weapon %d expire is %lf", weapon_index, weapon[weapon_index].expire);
 }
 
-WeaponRenderer()
+void WeaponRenderer (void)
 {
 	int r;
 
@@ -932,7 +916,7 @@ WeaponRenderer()
 	}
 }
 
-WeaponColor()
+void WeaponColor (void)
 {
 	int c, r, g, b;
 
@@ -950,7 +934,7 @@ WeaponColor()
 	weapon[weapon_index].color[2] = ((float) b) / 256.0;
 }
 
-Planet()
+void Planet (void)
 /*
  *  Handle the planet token
  */
@@ -963,8 +947,8 @@ Planet()
 	{
 		if (!strcmp (token, "}")) return;
 
-		if (!strcasecmp (token, "name")) PlanetName();
-		else if (!strcasecmp (token, "newname")) PlanetNewname();
+		if (!strcasecmp (token, "name")) PlanetName(token);
+		else if (!strcasecmp (token, "newname")) PlanetNewname(token);
 		else if (!strcasecmp (token, "reposition")) PlanetReposition();
 		else if (!strcasecmp (token, "hidden")) PlanetHidden();
 		else if (!strcasecmp (token, "map")) PlanetMap();
@@ -974,7 +958,7 @@ Planet()
 	}
 }
 
-PlanetOblicity()
+void PlanetOblicity (void)
 {
 	GetToken();
 	if (planet_index == (-1)) return;
@@ -986,12 +970,12 @@ PlanetOblicity()
 			planet[planet_index].name, planet[planet_index].oblicity);
 }
 
-PlanetRadius()
+double PlanetRadius (void)
 {
 	int p;
 
 	GetToken();
-	if (planet_index == (-1)) return;
+	if (planet_index == (-1)) return 0.0;
 
 	p = planet_index;
 
@@ -1005,7 +989,7 @@ PlanetRadius()
 			planet[planet_index].name, planet[planet_index].radius);
 }
 
-PlanetMap()
+void PlanetMap (void)
 {
 	GetToken();
 	if (planet_index == (-1)) return;
@@ -1022,7 +1006,7 @@ PlanetMap()
 			planet[planet_index].name, planet[planet_index].texfname);
 }
 
-PlanetHidden()
+void PlanetHidden (void)
 {
 	if (planet_index == (-1)) return;
 	planet[planet_index].hidden = 1;
@@ -1031,7 +1015,7 @@ PlanetHidden()
 		Log ("PlanetHidden: %s is hidden", planet[planet_index].name);
 }
 
-PlanetReposition()
+void PlanetReposition (void)
 {
 	if (planet_index == (-1)) return;
 	Vset (planet[planet_index].pos, mission.cursor);
@@ -1042,7 +1026,7 @@ PlanetReposition()
 			mission.cursor[0], mission.cursor[1], mission.cursor[2]);
 }
 
-PlanetName()
+const char *PlanetName (const char *s)
 {
 	int p;
 
@@ -1051,7 +1035,7 @@ PlanetName()
 	if ((-1) == (p = FindPlanetByName(token)))
 	{
 		Log ("PlanetName: No such planet: %s", token);
-		return;
+		return NULL;
 	}
 
 	planet_index = p;
@@ -1060,10 +1044,10 @@ PlanetName()
 		Log ("PlanetName: Modifying planet %s (index %d)", token, p);
 }
 
-PlanetNewname()
+const char *PlanetNewname (const char *s)
 {
 	GetToken();
-	if (planet_index == (-1)) return;
+	if (planet_index == (-1)) return NULL;
 
 	strcpy (planet[planet_index].name, token);
 
@@ -1071,7 +1055,7 @@ PlanetNewname()
 		Log ("PlanetNewname: Planet %d renamed to %s", planet_index, token);
 }
 
-Include()
+void Include (void)
 /*
  *  Open a new include file
  */
@@ -1099,7 +1083,7 @@ Include()
 	}
 }
 
-int PushFD()
+int PushFD (void)
 /*
  *  Push a file descriptor onto the stack
  */

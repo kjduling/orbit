@@ -26,7 +26,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Stuff for the background starfield
  */
 
-ReadStars()
+void ReadStars (void)
 /*
  *  Read in the stellar database
  */
@@ -81,7 +81,7 @@ ReadStars()
 	}
 }
 
-DrawStars()
+void DrawStars (void)
 /*
  *  "My god.  It's full of stars."
  */
@@ -105,7 +105,7 @@ DrawStars()
 /*	glEnable (GL_LIGHT0);	*/
 }
 
-MakeStarList()
+void MakeStarList (void)
 /*
  *  Construct display list for starfield
  */

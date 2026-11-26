@@ -25,7 +25,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Read and write the preferences file
  */
 
-WritePrefs()
+void WritePrefs (void)
 {
 	FILE *fd;
 
@@ -87,7 +87,7 @@ WritePrefs()
 	fclose (fd);
 }
 
-ReadPrefs()
+void ReadPrefs (void)
 {
 	FILE *fd;
 	char c1[64], c2[64];

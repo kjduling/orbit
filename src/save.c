@@ -25,7 +25,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  *  Routines to save and load missions
  */
 
-ReadSaves()
+void ReadSaves (void)
 /*
  *  Write the save file
  */
@@ -61,7 +61,7 @@ ReadSaves()
 	return;
 }
 
-WriteSaves()
+void WriteSaves (void)
 /*
  *  Write the save file
  */
@@ -87,8 +87,7 @@ WriteSaves()
 	return;
 }
 
-AddSave (fn)
-char *fn;
+void AddSave (const char *fn)
 /*
  *  Add a mission to the list of saves
  */
@@ -132,7 +131,7 @@ char *fn;
 	WriteSaves();
 }
 
-LoadGame()
+void LoadGame (void)
 /*
  *  Sparky wants to load a game
  */
@@ -174,13 +173,12 @@ LoadGame()
 	Mprint (buf);
 }
 
-LoadGameByKey (k)
-int k;
+int LoadGameByKey (int k)
 /*
  *  Load game depending on the key Sparky pressed
  */
 {
-	if ( (k < 0) || (k >= nsaves) ) return;
+	if ( (k < 0) || (k >= nsaves) ) return (-1);
 
 	/* Set state back to normal */
 	state = STATE_NORMAL;
@@ -189,6 +187,6 @@ int k;
 	ReadMission (save[k].fn);
 
 	/* That's it! */
-	return;
+	return 0;
 }
 
